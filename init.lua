@@ -13,3 +13,19 @@ vim.opt.clipboard = "unnamedplus" -- Usa a área de transferência do Windows (C
 vim.opt.termguicolors = true   -- Cores verdadeiras no terminal
 
 require("config.lazy")
+
+-- CodeCompanion config
+-- Reads the ANTHROPIC_API_KEY environment variable
+require("codecompanion").setup({
+  interactions = {
+    chat = {
+      adapter = "cursor_cli", -- Or "openai", "gemini", "deepseek", "mistral", "openrouter" and more
+    },
+    inline = {
+      adapter = "cursor_cli",
+    },
+  },
+})
+
+
+vim.keymap.set("t", "<Esc><Esc>", "<C-\\><C-n>", { desc = "Get out of terminal mode" })

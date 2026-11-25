@@ -15,6 +15,7 @@ return {
         "html",       -- Templates HTML
         "cssls",      -- Estilização CSS/SCSS
         "jdtls",      -- Eclipse JDTLS (Java / Spring Boot)
+        "pyright"
       }
 
       require("mason-lspconfig").setup({

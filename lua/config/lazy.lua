@@ -9,7 +9,7 @@ end
 
 -- Se o lazy.nvim não estiver na máquina, clona direto do GitHub
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
-  local lazyrepo = "https://github.com/folke/lazy.nvim"
+  local lazyrepo = "git@github.com:folke/lazy.nvim.git"
   local out = vim.fn.system({
     "git",
     "clone",

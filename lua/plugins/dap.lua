@@ -70,6 +70,48 @@ return {
           projectName = "${workspaceFolder}",
         }
       }
+
+      -- =========================================================================
+      -- 3. CONFIGURAÇÃO PARA PYTHON (Debugpy)
+      -- =========================================================================
+      dap.adapters.python = function(cb, config)
+        if config.request == 'launch' then
+          local port = 5678
+          local host = '127.0.0.1'
+          cb({
+            type = 'server',
+            port = port,
+            host = host,
+            options = {
+              source_filetype = 'python',
+            },
+            executable = {
+              command = 'python',
+              args = { '-m', 'debugpy.adapter', '--host', host, '--port', port },
+            }
+          })
+        end
+      end
+
+      dap.configurations.python = {
+        {
+          type = 'python',
+          request = 'launch',
+          name = 'Launch file (Python)',
+          program = '${file}', -- Executa o arquivo que está aberto na tela
+          pythonPath = function()
+            -- Tenta usar o ambiente virtual (.venv) se existir, senão usa o python global
+            local cwd = vim.fn.getcwd()
+            if vim.fn.iterable(cwd .. '/venv/Scripts/python.exe') == 1 then
+              return cwd .. '/venv/Scripts/python.exe'
+            elseif vim.fn.iterable(cwd .. '/.venv/Scripts/python.exe') == 1 then
+              return cwd .. '/.venv/Scripts/python.exe'
+            else
+              return 'python'
+            end
+          end,
+        },
+      }
     end
   }
 }
